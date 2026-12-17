@@ -26,8 +26,9 @@ from sklearn.preprocessing import normalize
 from modules.AutoEncoder import AE, train
 
 from utils.cluster_utils import apply_faiss_hdbscan
-from utils.loadEvlog import load_evlog_data
+from utils.load_evlog import load_evlog_data
 
+from utils import util
 
 def load_config(config_path):
     with open(config_path, 'r') as file:
@@ -820,12 +821,12 @@ def main(config):
         for i in range(len(neighbor_indices)):
             neighbor_content = neighbor_contents[i]
             neighbor_label = neighbor_labels[i]
-            user_prompt = prompt_dicts['Evol_Detect']["user_prompt"].format(file_system=config['dataset_name'],
+            user_prompt = prompt_dicts['evol_detect']["user_prompt"].format(file_system=config['dataset_name'],
                                                                             evolution_before=neighbor_content,
                                                                             evolution_after=evlogs_content)
             # if i == 0:
             #     print(user_prompt)
-            prompt_message = [{"role": "system", "content": prompt_dicts['Evol_Detect']["system_prompt"]},
+            prompt_message = [{"role": "system", "content": prompt_dicts['evol_detect']["system_prompt"]},
                               {"role": "user", "content": user_prompt}]
             prompt_messages.append(prompt_message)
 
@@ -931,7 +932,7 @@ def main(config):
                 {"role": "system", "content": prompt_dicts['Uncertain_Detect']["system_prompt"]},
                 {"role": "user", "content": uncertain_detect_prompt}
             ]
-            uncertain_detect_result, uncertain_detect_usage = llm_utils.get_json_results(
+            uncertain_detect_result, uncertain_detect_usage, uncertain_detect_answer = llm_utils.get_json_results(
                 [uncertain_detect_message], config["LLM"]
             )
             print(f"Uncertain detection result: {uncertain_detect_result}")
@@ -954,8 +955,6 @@ if __name__ == "__main__":
     config = load_config(args.config)
     os.chdir("./CoorLog/")
     print("Changed working directory to:", os.getcwd())
-
-    from utils import util
 
     prompt_dicts = util.load_prompts("./prompt/")
     print("Loaded prompts:", prompt_dicts.keys())
