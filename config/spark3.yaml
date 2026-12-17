@@ -1,5 +1,5 @@
 dataset_name: spark
-dataset_path: ./Dataset/Logevol/
+dataset_path: ./dataset/Logevol/
 bert_model: 'bert-base-uncased'
 cache_dir: './cache_dir/'
 
