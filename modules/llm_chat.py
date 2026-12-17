@@ -10,7 +10,6 @@ QWEN_API_KEY = "sk-dummy"
 DEEPSEEK_API_KEY = os.getenv("DS_KEY_COORLOG", default="sk-dummy")
 # QWEN_API_KEY =  
 
-
 qwen_client = AsyncOpenAI(
     api_key= QWEN_API_KEY,
     base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
@@ -21,13 +20,15 @@ deepseek_client = AsyncOpenAI(
     base_url="https://api.deepseek.com"
 )
 
+# 既然没有用到的话干脆直接注释掉了
+'''
 def get_response():
-    '''
+    
     client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"), # 如果您没有配置环境变量，请在此处用您的API Key进行替换
         base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",  # 填写DashScope服务的base_url
     )
-    '''
+    
     # completion = qwen_client.chat.completions.create(
     completion = deepseek_client.chat.completions.create(
         model="qwen-turbo",
@@ -36,7 +37,7 @@ def get_response():
             {'role': 'user', 'content': '你是谁？'}]
         )
     print(completion.model_dump_json())
-
+'''
 
 
 async def deepseek_chat_async_task(messages,common_params):
